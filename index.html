@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f5c3c">
+  <meta name="description" content="Simple daily earnings calculator for inDrive bike riders.">
+  <title>RideLedger</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="brand"><span class="logo" aria-hidden="true">R</span>RideLedger</div>
+    <p class="hero-label">Today's profit</p>
+    <p class="hero-profit" id="heroProfit">Rs. 0</p>
+    <div class="hero-stats">
+      <div><strong id="heroMoney">Rs. 0</strong><span>Total money</span></div>
+      <div><strong id="heroKm">0 km</strong><span>Distance</span></div>
+      <div><strong id="heroRides">0</strong><span>Rides</span></div>
+    </div>
+  </header>
+
+  <main>
+    <details class="card bike" id="bike">
+      <summary>
+        <span class="bike-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17" r="3.5"/><circle cx="18.5" cy="17" r="3.5"/><path d="M5.5 17 9 10h6l3.5 7M9 10 7.5 6.5H5M15 10l-1.5-3.5H16"/></svg>
+        </span>
+        <span class="bike-text"><strong>Your bike</strong><span id="bikeSummary"></span></span>
+        <span class="cost-chip" id="costChip">Rs. 0/km</span>
+        <span class="chev" aria-hidden="true"></span>
+      </summary>
+      <div class="bike-body">
+        <div class="settings">
+          <label>Bike mileage <span>km per litre</span>
+            <input id="mileage" type="text" autocomplete="off" inputmode="decimal">
+          </label>
+          <label>Petrol price <span>Rs. per litre</span>
+            <input id="petrolPrice" type="text" autocomplete="off" inputmode="decimal">
+          </label>
+          <label>inDrive commission <span>% of inDrive fare</span>
+            <input id="commission" type="text" autocomplete="off" inputmode="decimal">
+          </label>
+          <label>Maintenance <span>incl. tyres · Rs. per km</span>
+            <input id="maintenance" type="text" autocomplete="off" inputmode="decimal">
+          </label>
+        </div>
+        <div class="per-km">
+          <div><span>Petrol for 1 km</span><strong id="petrolPerKm">Rs. 0.00</strong></div>
+          <div><span>Total cost for 1 km</span><strong id="costPerKm">Rs. 0.00</strong></div>
+        </div>
+        <p class="hint">Total cost for 1 km = petrol + maintenance. Saved automatically.</p>
+      </div>
+    </details>
+
+    <section class="card">
+      <h2>Today's earnings <span class="count" id="rideCount">1 ride</span></h2>
+      <div class="segmented" role="radiogroup" aria-label="How to enter earnings">
+        <button type="button" role="radio" data-mode="total">Today's total</button>
+        <button type="button" role="radio" data-mode="rides">Ride by ride</button>
+      </div>
+      <label class="meter">
+        <span class="meter-text"><strong>Total km today</strong><span>From your bike meter</span></span>
+        <input id="meterKm" type="text" inputmode="decimal" autocomplete="off" placeholder="km">
+      </label>
+      <label class="switch-row mode-rides">
+        <span>Add km on each ride</span>
+        <input id="perRideKm" type="checkbox" role="switch">
+        <span class="switch" aria-hidden="true"></span>
+      </label>
+      <p class="km-source" id="kmSource"></p>
+      <div id="rides" class="rides mode-rides"></div>
+      <div class="day-total mode-total">
+        <label>inDrive fare <span>total today · Rs.</span>
+          <input id="dayFare" type="text" inputmode="decimal" autocomplete="off" placeholder="Rs." data-total="fare">
+        </label>
+        <label>Extra <span>total today · Rs.</span>
+          <input id="dayExtra" type="text" inputmode="decimal" autocomplete="off" placeholder="Rs." data-total="extra">
+        </label>
+        <label class="wide">Number of rides <span>optional</span>
+          <input id="dayRides" type="text" inputmode="numeric" autocomplete="off" placeholder="0" data-total="rides">
+        </label>
+      </div>
+      <p class="hint mode-total">Enter what you earned today in total. Keep <b>Extra</b> separate, because inDrive takes no commission on it. <b>Total km today</b> is used for petrol and other costs.</p>
+      <p class="hint mode-rides"><b>Total km today</b> is used for petrol and other costs. Turn on <b>Add km on each ride</b> only if you want km per ride. If both are filled, the bike meter is used. <b>Extra:</b> money the customer gives on top. inDrive takes no commission on it.</p>
+    </section>
+
+    <section class="card" id="splitCard">
+      <h2>How to split your money</h2>
+      <p class="money-line" id="moneyLine"></p>
+      <div class="stack" id="stack" aria-hidden="true"></div>
+      <div id="split" class="split"></div>
+      <button id="newDay" class="btn danger" type="button">Start new day (clear today)</button>
+    </section>
+  </main>
+
+  <nav class="bottom-bar" aria-label="Quick actions">
+    <button id="profitJump" class="bar-profit" type="button">
+      <span>Profit · <span id="barRides">0 rides</span></span>
+      <strong id="barProfit">Rs. 0</strong>
+    </button>
+    <button id="addRide" class="bar-add" type="button"><span aria-hidden="true">+</span> Add ride</button>
+  </nav>
+</body>
+</html>

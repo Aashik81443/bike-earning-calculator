@@ -1,0 +1,200 @@
+:root {
+  --ink: #17271f;
+  --muted: #5f6b64;
+  --line: #e3e9e4;
+  --canvas: #f1f5f2;
+  --white: #fff;
+  --green: #178356;
+  --green-dark: #116844;
+  --green-deep: #0f5c3c;
+  --green-soft: #e8f5ee;
+  --red: #b8433f;
+  --red-soft: #fbeeed;
+  --petrol: #e0931f;
+  --commission: #7262c0;
+  --maintenance: #3489bd;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+  --bar-h: 76px;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { scroll-padding-top: 12px; }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.4;
+  padding-bottom: calc(var(--bar-h) + env(safe-area-inset-bottom) + 12px);
+  -webkit-tap-highlight-color: transparent;
+}
+button, input { font: inherit; }
+button { cursor: pointer; }
+
+/* ---------- Header ---------- */
+.hero {
+  padding: calc(18px + env(safe-area-inset-top)) 20px 64px;
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(255, 255, 255, .14), transparent 55%),
+    linear-gradient(160deg, var(--green) 0%, var(--green-deep) 100%);
+  color: #fff;
+  text-align: center;
+}
+.brand { display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; font-size: 15px; opacity: .95; }
+.logo { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; background: rgba(255, 255, 255, .18); font-weight: 800; font-size: 14px; }
+.hero-label { margin: 22px 0 2px; color: #d8efe3; font-size: 14px; }
+.hero-profit { margin: 0; font-size: clamp(40px, 13vw, 56px); font-weight: 800; letter-spacing: -1.5px; line-height: 1.1; }
+.hero-profit.loss { color: #ffd9d6; }
+.hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 420px; margin: 20px auto 0; padding: 12px 6px; border-radius: 14px; background: rgba(255, 255, 255, .12); }
+.hero-stats div + div { border-left: 1px solid rgba(255, 255, 255, .18); }
+.hero-stats strong { display: block; font-size: 17px; }
+.hero-stats span { color: #d8efe3; font-size: 12px; }
+
+main { max-width: 560px; margin: -44px auto 0; padding: 0 14px; display: grid; gap: 14px; position: relative; }
+.card { background: var(--white); border-radius: 18px; padding: 18px 16px; box-shadow: 0 6px 24px rgba(20, 50, 35, .07); }
+h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: 18px; }
+.count { margin-left: auto; padding: 3px 10px; border-radius: 99px; background: var(--green-soft); color: var(--green-dark); font-size: 13px; font-weight: 600; }
+.hint { margin: 12px 0 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+.hint b { color: var(--ink); }
+
+input {
+  width: 100%; min-width: 0; min-height: 48px; padding: 0 10px;
+  border: 1.5px solid var(--line); border-radius: 11px; background: #fafcfb;
+  color: var(--ink); font-size: 17px; font-weight: 600;
+}
+input::placeholder { color: #a3ada6; font-weight: 400; }
+input:focus { outline: none; border-color: var(--green); background: #fff; box-shadow: 0 0 0 3px rgba(23, 131, 86, .15); }
+
+/* ---------- Bike (collapsible) ---------- */
+.bike { padding: 0; }
+.bike summary { display: flex; align-items: center; gap: 12px; padding: 14px 16px; list-style: none; cursor: pointer; }
+.bike summary::-webkit-details-marker { display: none; }
+.bike-badge { flex: 0 0 auto; width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: var(--green-soft); color: var(--green-dark); }
+.bike-text { flex: 1; min-width: 0; }
+.bike-text strong { display: block; font-size: 16px; }
+.bike-text span { display: block; color: var(--muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cost-chip { flex: 0 0 auto; padding: 5px 9px; border-radius: 99px; background: var(--green-dark); color: #fff; font-size: 13px; font-weight: 700; }
+.chev { flex: 0 0 auto; width: 9px; height: 9px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); margin: -4px 2px 0 0; transition: transform .2s; }
+.bike[open] .chev { transform: rotate(-135deg); margin-top: 4px; }
+.bike-body { padding: 4px 16px 18px; border-top: 1px solid var(--line); }
+.settings { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+.settings label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; }
+.settings label span { color: var(--muted); font-size: 12px; font-weight: 400; margin-top: -4px; }
+.per-km { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.per-km div { padding: 12px; border-radius: 12px; background: var(--green-soft); }
+.per-km span { display: block; color: var(--muted); font-size: 13px; }
+.per-km strong { color: var(--green-dark); font-size: 20px; }
+
+/* ---------- Rides ---------- */
+.rides { display: grid; gap: 10px; }
+.ride { padding: 12px; border: 1.5px solid var(--line); border-radius: 14px; background: #fff; }
+.ride.new { border-color: var(--green); animation: pop .35s ease; }
+@keyframes pop { from { transform: scale(.97); opacity: .4; } to { transform: none; opacity: 1; } }
+.ride-top { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.ride-no { font-weight: 700; }
+.ride-profit { margin-left: auto; color: var(--green-dark); font-size: 13px; font-weight: 700; }
+.ride-profit.loss { color: var(--red); }
+.ride-profit:empty + .remove { margin-left: auto; }
+.remove { width: 34px; height: 34px; border: 0; border-radius: 10px; background: var(--red-soft); color: var(--red); font-size: 20px; line-height: 1; }
+.ride-fields { display: grid; grid-template-columns: 1fr 1.2fr 1fr; gap: 8px; }
+.ride-fields label { display: flex; flex-direction: column; gap: 4px; color: var(--muted); font-size: 12px; font-weight: 600; }
+
+/* ---------- Split ---------- */
+.money-line { margin: 0 0 12px; font-size: 15px; font-weight: 600; }
+.money-line span { color: var(--muted); font-weight: 400; font-size: 13px; }
+.money-line strong { color: var(--green-dark); }
+.stack { display: flex; height: 14px; border-radius: 99px; overflow: hidden; background: var(--canvas); margin-bottom: 14px; }
+.stack span { height: 100%; transition: width .3s; }
+.stack .petrol, .part.petrol i { background: var(--petrol); }
+.stack .commission, .part.commission i { background: var(--commission); }
+.stack .maintenance, .part.maintenance i { background: var(--maintenance); }
+
+.stack .profit { background: var(--green); }
+
+.split { display: grid; gap: 4px; }
+.part { display: flex; align-items: center; gap: 12px; padding: 10px 2px; border-bottom: 1px solid var(--line); }
+.part i { flex: 0 0 auto; width: 12px; height: 12px; border-radius: 4px; }
+.part-text { flex: 1; min-width: 0; }
+.part-text span { display: block; font-weight: 600; }
+.part small { display: block; color: var(--muted); font-size: 12px; }
+.part-amount { text-align: right; }
+.part-amount strong { font-size: 17px; white-space: nowrap; }
+
+.profit-box { margin-top: 12px; padding: 16px; border-radius: 16px; background: linear-gradient(160deg, var(--green-soft), #d9efe3); }
+.profit-box.loss { background: var(--red-soft); }
+.profit-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.profit-top > span { font-weight: 700; font-size: 16px; }
+.profit-top small { display: block; color: var(--muted); font-size: 12px; font-weight: 400; }
+.profit-top strong { color: var(--green-dark); font-size: 28px; letter-spacing: -.5px; white-space: nowrap; }
+.profit-box.loss .profit-top strong { color: var(--red); }
+.equation { display: flex; align-items: center; gap: 6px; margin-top: 12px; padding: 10px 8px; border-radius: 12px; background: rgba(255, 255, 255, .7); text-align: center; }
+.equation div { flex: 1; min-width: 0; }
+.equation strong { display: block; font-size: 15px; white-space: nowrap; }
+.equation span { display: block; color: var(--muted); font-size: 12px; }
+.equation b { color: var(--muted); font-size: 18px; }
+.equation .eq-total strong { color: var(--green-dark); }
+.profit-box.loss .eq-total strong { color: var(--red); }
+
+.btn { width: 100%; min-height: 48px; margin-top: 18px; border-radius: 12px; font-weight: 700; }
+.danger { border: 1px solid #f0dddd; background: #fff8f8; color: var(--red); }
+
+/* ---------- Bottom bar ---------- */
+.bottom-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+  display: flex; gap: 10px; align-items: center;
+  max-width: 560px; margin: 0 auto;
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+  background: rgba(255, 255, 255, .94);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -6px 24px rgba(20, 50, 35, .08);
+}
+.bar-profit { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; padding: 4px 6px; border: 0; background: none; color: var(--ink); text-align: left; }
+.bar-profit > span { color: var(--muted); font-size: 12px; }
+.bar-profit strong { color: var(--green-dark); font-size: 22px; line-height: 1.15; white-space: nowrap; }
+.bar-profit strong.loss { color: var(--red); }
+.bar-add { flex: 0 0 auto; min-height: 54px; padding: 0 22px; border: 0; border-radius: 16px; background: var(--green); color: #fff; font-size: 17px; font-weight: 700; box-shadow: 0 6px 16px rgba(23, 131, 86, .35); }
+.bar-add span { font-size: 22px; margin-right: 2px; }
+.bar-add:active { transform: scale(.97); }
+
+@media (min-width: 561px) {
+  .bottom-bar { border-radius: 18px 18px 0 0; border: 1px solid var(--line); border-bottom: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* ---------- Total km from bike meter ---------- */
+.meter { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 14px; background: var(--green-soft); }
+.meter-text { flex: 1; min-width: 0; }
+.meter-text strong { display: block; font-size: 15px; }
+.meter-text span { display: block; color: var(--muted); font-size: 12px; line-height: 1.4; }
+.meter input { flex: 0 0 104px; width: 104px; background: #fff; text-align: center; }
+.km-source { margin: 8px 2px 12px; color: var(--green-dark); font-size: 13px; font-weight: 600; }
+.km-source.warn { color: var(--red); }
+.ride-profit.earned { color: var(--muted); }
+
+/* ---------- "Add km on each ride" switch ---------- */
+.switch-row { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; padding: 10px 4px; font-size: 14px; font-weight: 600; cursor: pointer; }
+.switch-row input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.switch { flex: 0 0 auto; position: relative; width: 48px; height: 28px; border-radius: 99px; background: #c9d3cc; transition: background .2s; }
+.switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .25); transition: transform .2s; }
+.switch-row input:checked + .switch { background: var(--green); }
+.switch-row input:checked + .switch::after { transform: translateX(20px); }
+.switch-row input:focus-visible + .switch { box-shadow: 0 0 0 3px rgba(23, 131, 86, .3); }
+.rides.no-km .km-field { display: none; }
+.rides.no-km .ride-fields { grid-template-columns: 1fr 1fr; }
+
+/* ---------- Ride by ride / Today's total ---------- */
+.segmented { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin-bottom: 12px; border-radius: 14px; background: var(--canvas); }
+.segmented button { min-height: 44px; border: 0; border-radius: 11px; background: none; color: var(--muted); font-size: 15px; font-weight: 700; }
+.segmented button[aria-checked="true"] { background: #fff; color: var(--green-dark); box-shadow: 0 2px 8px rgba(20, 50, 35, .12); }
+body.total-mode .mode-rides,
+body:not(.total-mode) .mode-total,
+body.total-mode .bar-add { display: none; }
+.day-total { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.day-total label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; }
+.day-total label span { color: var(--muted); font-size: 12px; font-weight: 400; margin-top: -4px; }
+.day-total .wide { grid-column: 1 / -1; }
